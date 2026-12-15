@@ -86,12 +86,12 @@ $$
 
 ## Generic Output Format
 
-If [`generic`](#options) is enabled (which it is by default), the extension will escape necessary symbols and normalize
+Set [`generic`](#options) to `#!py3 True` to enable generic output. The extension escapes special characters and normalizes
 all output to be wrapped in the more reliable `#!tex \(...\)` for inline math and `#!tex \[...\]` for display math
 (unless changed via `tex_inline_wrap` and `tex_block_wrap` in the [options](#options)). Lastly, everything is inserted
 into a `#!html <span>` or `#!html <div>` for inline and display math respectively.
 
-With the default settings, if in your Markdown you used `#!tex $...$` for inline math, it would be converted to
+With the default wrappers in generic mode, `#!tex $...$` becomes
 `#!html <span class="arithmatex">\(...\)</span>` in the HTML. Blocks would be normalized from `#!tex $$...$$` to
 `#!html <div class="arithmatex">\[...\]</div>`.  In the case of `#!tex \begin{}...\end{}`, begins and ends will not be
 replaced, only wrapped: `#!html <div class="arithmatex">\[\begin{}...\end{}\]</div>`.
@@ -100,11 +100,10 @@ replaced, only wrapped: `#!html <div class="arithmatex">\[\begin{}...\end{}\]</d
 
 /// note | Format Dropped in MathJax 3
 The title is a bit misleading. Yes, MathJax 3 dropped supporting the format as a default recognized form, but you
-can still use the form with MathJax 3, you just have to add a little more configuration. It is also not the default
-mode anymore as of Pymdown Extensions 13.0.
+can still use the form with MathJax 3 by adding a little more configuration.
 ///
 
-The math equations will be wrapped in a special MathJax script tag and embedded into the HTML. This format does not
+With `generic` set to `#!py3 False` (the default), equations are wrapped in MathJax script tags. This format does not
 require the `tex2jax.js` extension when setting up MathJax. The tag will be in the form of
 `#!html <script type="math/tex"></script>` for inline and `#!html <script type="math/tex; mode=display"></script>` for
 block.
@@ -363,7 +362,7 @@ Options apply to both formatters:
 
 Name      | Description
 --------- | -----------
-`mode`    | Sets to output mode to either `generic` or `mathjax` (script output). `generic` is the default.
+`mode`    | Selects `generic` or `mathjax` (script output). Both formatters default to `generic` independently of the extension option.
 `tag`     | Sets the tag type of the parent container. By default, it is `div` of fenced blocks and `span` on inline.
 `preview` | Sets whether a preview is generated for `mathjax` mode only.
 
@@ -373,7 +372,7 @@ Option            | Type     | Default                               | Descripti
 ----------------- | -------- | ------------------------------------- |------------
 `inline_syntax`   | [string] | `#!py3 ['dollar', 'round']`           | Syntax to search for: dollar=`#!tex $...$` and round=`#!tex \(...\)`.
 `block_syntax`    | [string] | `#!py3 ['dollar', 'square', 'begin']` | Syntax to search for: dollar=`#!tex $...$`, square=`#!tex \[...\]`, and `#!tex \begin{}...\end{}`.
-`generic`         | bool     | `#!py3 True`                          | Output in a generic format suitable for non MathJax libraries.
+`generic`         | bool     | `#!py3 False`                         | Output in a generic format suitable for non MathJax libraries.
 `tex_inline_wrap` | [string] | `#!py3 ['\\(', '\\)']`                | An array containing the opening and closing portion of the `generic` wrap.
 `tex_block_wrap`  | [string] | `#!py3 ['\\[', '\\]']`                | An array containing the opening and closing portion of the `generic` wrap.
 `smart_dollar`    | bool     | `#!py3 True`                          | Enable Arithmatex's smart dollar logic to minimize math detection issues with `#!tex $`.
